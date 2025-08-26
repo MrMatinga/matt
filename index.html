@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Estudos CS50W</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #e0f7fa, #e1bee7);
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        font-size: 2.2em;
+        margin-bottom: 20px;
+        animation: fadeInDown 1s ease;
+    }
+    .semana {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.6s forwards;
+    }
+    .semana:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .semana h2 {
+        margin-top: 0;
+        color: #6a1b9a;
+        font-size: 1.3em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    label {
+        display: flex;
+        align-items: center;
+        margin: 8px 0;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+    label:hover {
+        color: #6a1b9a;
+    }
+    input[type="checkbox"] {
+        margin-right: 10px;
+        transform: scale(1.3);
+        accent-color: #6a1b9a;
+    }
+    .progress-container {
+        background: rgba(255,255,255,0.6);
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 20px auto;
+        height: 30px;
+        max-width: 600px;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #8e24aa, #ab47bc, #ce93d8);
+        width: 0%;
+        transition: width 0.4s ease;
+        text-align: center;
+        color: white;
+        font-weight: bold;
+        line-height: 30px;
+    }
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>📅 Plano de Estudos CS50W</h1>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progress-bar">0%</div>
+</div>
+
+<div id="cronograma"></div>
+
+<script>
+const semanas = [
+    { titulo: "Semana 1 – Fundamentos e Configuração", tarefas: ["Assistir à introdução do curso","Configurar ambiente (VS Code, Git, Python)","Revisar sintaxe básica de Python","Criar repositório no GitHub"] },
+    { titulo: "Semanas 2 e 3 – HTML, CSS e Git", tarefas: ["Estudar HTML: tags, formulários, tabelas","Estudar CSS: layout, flexbox, grid","Aprender Git: commits, branches, merge","Criar página pessoal e versionar no GitHub"] },
+    { titulo: "Semanas 4 e 5 – Python, Flask e Banco de Dados", tarefas: ["Revisar Python intermediário","Aprender Flask: rotas, templates","Estudar SQL e SQLite","Criar app simples de cadastro"] },
+    { titulo: "Semanas 6 e 7 – JavaScript Básico", tarefas: ["Estudar variáveis, funções, DOM e eventos","Aprender Fetch API e AJAX","Manipular JSON","Criar página que consome API pública"] },
+    { titulo: "Semanas 8 e 9 – Django", tarefas: ["Aprender estrutura de projeto Django","Models, Views, Templates","Autenticação de usuários","Criar blog com CRUD"] },
+    { titulo: "Semana 10 – JavaScript Avançado e APIs", tarefas: ["Estudar ES6+, promises, async/await","Integrar APIs REST","Criar app de busca em tempo real"] },
+    { titulo: "Semana 11 – Projeto Final", tarefas: ["Escolher projeto autoral","Planejar funcionalidades e design","Implementar usando Django + JS"] },
+    { titulo: "Semana 12 – Revisão e Portfólio", tarefas: ["Revisar conceitos difíceis","Melhorar design e usabilidade","Publicar no GitHub e hospedar","Criar README detalhado"] }
+];
+
+const container = document.getElementById("cronograma");
+
+semanas.forEach((semana, i) => {
+    const div = document.createElement("div");
+    div.classList.add("semana");
+    div.style.animationDelay = `${i * 0.1}s`;
+    div.innerHTML = `<h2>📌 ${semana.titulo}</h2>`;
+    semana.tarefas.forEach((tarefa, j) => {
+        const id = `sem${i}-tar${j}`;
+        div.innerHTML += `
+            <label>
+                <input type="checkbox" id="${id}" onchange="atualizarProgresso()">
+                ${tarefa}
+            </label>
+        `;
+    });
+    container.appendChild(div);
+});
+
+function atualizarProgresso() {
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const total = checkboxes.length;
+    const marcados = document.querySelectorAll('input[type="checkbox"]:checked').length;
+    const progresso = Math.round((marcados / total) * 100);
+    const barra = document.getElementById("progress-bar");
+    barra.style.width = progresso + "%";
+    barra.textContent = progresso + "%";
+}
+</script>
+
+</body>
+</html>
